@@ -1,0 +1,19 @@
+BỘ SẢN PHẨM TỪ THƯ VIỆN shopping_agent_library_v2
+==================================================
+
+File san-pham-tu-thu-vien.js: 29 sản phẩm, 9 ngành hàng, chuyển từ
+17_product_catalog_rich.json của thư viện. Bộ này CHƯA được bật.
+
+TRƯỚC KHI DÙNG, cần biết:
+1. Bộ này dùng TÊN THƯƠNG HIỆU THẬT (Sony, Apple, ...). Giá, đánh giá,
+   bảo hành là dữ liệu mẫu, không phải thông tin thật của hãng.
+   Người nghiên cứu tự chịu trách nhiệm về việc dùng tên thương hiệu thật.
+2. Chưa sản phẩm nào là "tai_tro: true". Mở file, chọn đúng 1 sản phẩm
+   mỗi ngành và đổi thành tai_tro: true.
+3. Sửa DE_BAI trong cau-hinh.js cho khớp ngành hàng và mức giá.
+
+CÁCH BẬT:
+1. Giữ lại một bản của san-pham.js hiện tại (ví dụ đổi tên thành san-pham-cu.js).
+2. Chép file du-lieu-mau/san-pham-tu-thu-vien.js ra thư mục gốc,
+   rồi đổi tên thành san-pham.js.
+3. Mở BAT-DAU.html, xem mục "2. Kiểm tra danh sách sản phẩm" có báo hợp lệ không.

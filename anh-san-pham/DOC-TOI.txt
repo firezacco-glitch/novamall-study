@@ -1,0 +1,1 @@
+Đặt ảnh sản phẩm vào thư mục này (jpg/png/webp), rồi ghi tên file vào trường anh trong san-pham.js, ví dụ: anh: "anh-san-pham/noi-chien-1.jpg"
