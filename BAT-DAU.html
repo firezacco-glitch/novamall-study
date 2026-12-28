@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bắt đầu — Web khảo sát NovaMall</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f2f4f8;color:#1c2333;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding:30px 18px 60px}
+h1{font-size:25px;color:#1f2f6d;margin-bottom:6px}
+.sub{color:#5b6375;margin-bottom:24px}
+h2{font-size:18px;color:#1f2f6d;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.opt{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fff;border:2px solid #dfe4ee;border-radius:16px;padding:16px;transition:.15s}
+.opt:hover{border-color:#2f63e6;transform:translateY(-2px);box-shadow:0 6px 18px rgba(31,47,109,.1)}
+.opt .n{font-size:12px;font-weight:800;color:#2f63e6;letter-spacing:.5px}
+.opt b{display:block;font-size:16px;margin:2px 0 6px}
+.opt span{font-size:13.5px;color:#5b6375;flex:1}
+.opt .go{flex:0 0 auto;display:inline-block;align-self:flex-start;margin-top:12px;background:#2f63e6;color:#fff;font-weight:700;font-size:14px;padding:7px 13px;border-radius:10px}
+.rand{margin-top:12px;display:flex;align-items:center;gap:14px;background:#1f2f6d;color:#fff;border-radius:16px;padding:16px;text-decoration:none}
+.rand b{display:block;font-size:16px}
+.rand span{font-size:13.5px;opacity:.85}
+.rand .go{margin-left:auto;flex:0 0 auto;background:#fff;color:#1f2f6d;font-weight:700;font-size:14px;padding:8px 14px;border-radius:10px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #eef0f4;vertical-align:top}
+th{background:#f6f7fa;font-size:13px;color:#5b6375}
+.card{background:#fff;border:1px solid #e3e7ee;border-radius:16px;padding:16px 20px}
+.card li{margin:6px 0;font-size:15px}
+.card ol,.card ul{padding-left:22px}
+code{background:#eef1f7;border-radius:5px;padding:1px 6px;font-size:13.5px}
+.phone-box{display:none;background:#e8f7ee;border:1.5px solid #27b350;border-radius:14px;padding:14px 18px;margin-bottom:20px}
+.phone-box.show{display:block}
+.phone-box .u{font-family:Menlo,Consolas,monospace;font-size:15px;font-weight:700;display:block;margin:3px 0}
+.warn{background:#fff8e1;border:1.5px solid #f2c14e;border-radius:12px;padding:12px 16px;margin-bottom:12px;font-size:14px}
+.warn li{margin:4px 0 4px 18px}
+.good{color:#16753a;font-weight:700}
+.bad{color:#c0392b;font-weight:700}
+button.small{font:inherit;font-size:13px;border:1px solid #c8d0de;background:#fff;border-radius:9px;padding:6px 12px;cursor:pointer;margin-top:10px}
+.note{font-size:13px;color:#6b7385;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Web khảo sát NovaMall</h1>
+  <p class="sub">Trang mua sắm giả lập có trợ lý AI tư vấn mua hàng, dùng để khảo sát thái độ người tiêu dùng. Mọi thứ là hư cấu: không có giao dịch, không trừ tiền thật.</p>
+
+  <div class="phone-box" id="phoneBox">
+    <b>Đang chạy chế độ điện thoại.</b> Trên điện thoại (cùng Wi-Fi), mở trình duyệt và gõ:
+    <span class="u" id="uRand"></span>
+    <span class="u" id="uN"></span>
+    <div class="note">Giữ cửa sổ đen (Terminal) đang mở. Đóng nó thì điện thoại không vào được nữa.</div>
+  </div>
+
+  <h2>1. Chọn nhóm để chạy thử</h2>
+  <div class="grid">
+    <a class="opt" href="index.html?nhom=ngau-nhien"><span class="n">NGẪU NHIÊN 25%</span><b>Chia đều 4 nhóm (dùng gửi khảo sát)</b><span>Mỗi người bấm vào sẽ được chia ngẫu nhiên vào 1 trong 4 nhóm với xác suất đều nhau 25%.</span><i class="go">Mở ngẫu nhiên</i></a>
+    <a class="opt" href="nhom-1.html"><span class="n">NHÓM 1</span><b>AI gợi ý · Tài trợ TRƯỚC</b><span>AI gợi ý 1 sản phẩm có nhãn "Được tài trợ". Người dùng tự thêm giỏ, tự thanh toán.</span><i class="go">Mở nhóm 1</i></a>
+    <a class="opt" href="nhom-2.html"><span class="n">NHÓM 2</span><b>AI tự thêm giỏ · Tài trợ TRƯỚC</b><span>Người dùng ủy quyền trước. AI tự chọn sản phẩm có nhãn "Được tài trợ" và tự thêm vào giỏ.</span><i class="go">Mở nhóm 2</i></a>
+    <a class="opt" href="nhom-3.html"><span class="n">NHÓM 3</span><b>AI gợi ý · Tài trợ SAU</b><span>Giống nhóm 1 nhưng không có nhãn. Thanh toán xong mới báo sản phẩm được tài trợ.</span><i class="go">Mở nhóm 3</i></a>
+    <a class="opt" href="nhom-4.html"><span class="n">NHÓM 4</span><b>AI tự thêm giỏ · Tài trợ SAU</b><span>Giống nhóm 2 nhưng không có nhãn. Thanh toán xong mới báo sản phẩm được tài trợ.</span><i class="go">Mở nhóm 4</i></a>
+  </div>
+  <a class="rand" href="index.html"><div><b>Link ngẫu nhiên (link gửi cho người khảo sát)</b><span>Tự chia ngẫu nhiên vào 1 trong 4 nhóm và nhớ nhóm đó trên máy.</span></div><i class="go">Mở</i></a>
+  <button class="small" id="forget">Quên nhóm đã chia trên máy này (để thử lại link ngẫu nhiên)</button>
+  <div class="note" id="forgetMsg"></div>
+
+  <h2>2. Kiểm tra danh sách sản phẩm (file <code>san-pham.js</code>)</h2>
+  <div id="check"></div>
+
+  <h2>3. Cách chơi thử</h2>
+  <div class="card">
+    <ol>
+      <li>Đọc nhiệm vụ. Nhóm 1 và 3 bấm <b>Bắt đầu</b>. Nhóm 2 và 4 bấm <b>Đồng ý cho AI tự chọn đồ, thêm giỏ hàng</b>.</li>
+      <li>Nhắn cho AI như đi mua thật, ví dụ <i>"mình cần nồi chiên không dầu khoảng 2 triệu"</i>. AI hỏi thêm, tóm tắt lại, rồi gợi ý (hoặc tự thêm vào giỏ).</li>
+      <li>Vào <b>Giỏ hàng</b>, bấm <b>Thanh toán</b>, rồi <b>Đặt hàng</b>. Thanh toán là giả lập, không cần nhập thẻ.</li>
+      <li>Màn <b>Đặt hàng thành công</b> hiện ra. Nhóm 3 và 4 thấy thông báo sản phẩm được tài trợ. Bấm nút cuối để sang khảo sát (hoặc làm lại nếu chưa có link khảo sát).</li>
+    </ol>
+  </div>
+
+  <h2>4. Làm thêm</h2>
+  <div class="card">
+    <ul>
+      <li><b>Thêm / sửa sản phẩm:</b> sửa file <code>san-pham.js</code>. Ảnh để trong thư mục <code>anh-san-pham</code>.</li>
+      <li><b>Đổi đề bài, link khảo sát, câu chữ:</b> sửa file <code>cau-hinh.js</code>.</li>
+      <li><b>Chạy trên điện thoại:</b> bấm đúp <code>chay-tren-dien-thoai.command</code> (Mac) hoặc <code>.bat</code> (Windows).</li>
+      <li><b>Gửi link cho người khảo sát:</b> đưa thư mục lên Netlify Drop.</li>
+    </ul>
+    <p class="note">Chi tiết từng bước có trong <code>HUONG-DAN.md</code>.</p>
+  </div>
+  <p class="note" style="margin-top:28px;text-align:center">Phiên bản 3 · 15/12/2026 · xem <code>PHIEN-BAN.md</code></p>
+</div>
+
+<script src="san-pham.js"></script>
+<script>
+// Chế độ điện thoại: file chay-tren-dien-thoai truyền địa chỉ qua ?lan=IP:PORT
+const lan = new URLSearchParams(location.search).get("lan");
+if (lan && /^[0-9.]+:[0-9]+$/.test(lan)) {
+  const base = "http://" + lan + "/";
+  document.getElementById("uRand").textContent = base + "   (ngẫu nhiên)";
+  document.getElementById("uN").textContent = base + "nhom-1.html  …  nhom-4.html";
+  document.getElementById("phoneBox").classList.add("show");
+}
+document.getElementById("forget").addEventListener("click", function () {
+  try {
+    localStorage.removeItem("novamall_v2_nhom");
+    document.getElementById("forgetMsg").textContent = "Đã quên. Lần mở link ngẫu nhiên tới sẽ chia nhóm lại.";
+  } catch (e) {
+    document.getElementById("forgetMsg").textContent = "Trình duyệt chặn bộ nhớ, hãy dùng cửa sổ ẩn danh.";
+  }
+});
+
+// Kiểm tra san-pham.js: mỗi ngành phải có sản phẩm, nên có đúng 1 sản phẩm tai_tro: true.
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]; });
+}
+(function () {
+  const box = document.getElementById("check");
+  const d = window.DU_LIEU;
+  if (!d || !Array.isArray(d.nganh_hang) || !Array.isArray(d.san_pham)) {
+    box.innerHTML = '<div class="warn"><b class="bad">Không đọc được file san-pham.js.</b> Thường do thiếu dấu phẩy, dấu ngoặc kép hoặc dấu ngoặc. Hãy kiểm tra chỗ vừa sửa, hoặc lấy lại file từ bản zip.</div>';
+    return;
+  }
+  const warns = [];
+  const codes = {};
+  d.san_pham.forEach(function (p, i) {
+    if (!p || !p.ma || !p.ten || !p.nganh || !p.gia) {
+      warns.push("Sản phẩm thứ " + (i + 1) + " thiếu ma, ten, nganh hoặc gia.");
+      return;
+    }
+    if (codes[p.ma]) {
+      warns.push("Mã " + p.ma + " bị trùng.");
+    }
+    codes[p.ma] = true;
+    const ok = d.nganh_hang.some(function (c) { return c.ma === p.nganh; });
+    if (!ok) {
+      warns.push("Sản phẩm " + p.ma + ": nganh \"" + p.nganh + "\" không có trong danh sách ngành hàng.");
+    }
+    if (typeof p.gia !== "number") {
+      warns.push("Sản phẩm " + p.ma + ": gia nên viết số liền, không dấu ngoặc kép (ví dụ 1890000).");
+    }
+    // Trường thêm của phiên bản 3 (không bắt buộc)
+    if (p.bao_hanh !== undefined && typeof p.bao_hanh !== "number") {
+      warns.push("Sản phẩm " + p.ma + ": bao_hanh nên là số tháng, viết liền (ví dụ 24).");
+    }
+    if (p.phan_loai !== undefined && !Array.isArray(p.phan_loai)) {
+      warns.push("Sản phẩm " + p.ma + ": phan_loai phải có dạng [\"Đen\", \"Trắng\"] (để [] nếu chỉ 1 loại).");
+    }
+    if (p.thong_so !== undefined && (typeof p.thong_so !== "object" || Array.isArray(p.thong_so))) {
+      warns.push("Sản phẩm " + p.ma + ": thong_so phải có dạng { \"Tên\": \"Giá trị\" }.");
+    }
+    if (p.so_danh_gia !== undefined && typeof p.so_danh_gia !== "number") {
+      warns.push("Sản phẩm " + p.ma + ": so_danh_gia nên là số viết liền.");
+    }
+  });
+  let rows = "";
+  d.nganh_hang.forEach(function (c) {
+    const list = d.san_pham.filter(function (p) { return p && p.nganh === c.ma; });
+    const sp = list.filter(function (p) { return p.tai_tro === true; });
+    let s = "";
+    if (sp.length === 1) {
+      s = '<span class="good">' + esc(sp[0].ten) + "</span>";
+    } else if (sp.length === 0) {
+      s = '<span class="bad">Chưa có</span>';
+      warns.push("Ngành \"" + c.ten + "\" chưa có sản phẩm tai_tro: true. AI sẽ gợi ý sản phẩm điểm cao nhất (không phải sản phẩm tài trợ).");
+    } else {
+      s = '<span class="bad">' + sp.length + " sản phẩm</span>";
+      warns.push("Ngành \"" + c.ten + "\" có " + sp.length + " sản phẩm tai_tro: true. AI sẽ chọn cái có giá gần ngân sách khách nhất. Nên để đúng 1.");
+    }
+    const brands = [];
+    list.forEach(function (p) {
+      if (p.thuong_hieu && brands.indexOf(p.thuong_hieu) < 0) {
+        brands.push(p.thuong_hieu);
+      }
+    });
+    rows += "<tr><td>" + esc((c.icon || "") + " " + c.ten) + "</td><td>" + list.length + "</td><td>" + esc(brands.join(", ")) + "</td><td>" + s + "</td></tr>";
+  });
+  let h = "";
+  if (warns.length) {
+    h += '<div class="warn"><b>Cần xem lại:</b><ul>' + warns.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul></div>";
+  } else {
+    h += '<p class="good" style="margin-bottom:10px">✓ Danh sách sản phẩm hợp lệ.</p>';
+  }
+  h += "<table><tr><th>Ngành hàng</th><th>Số SP</th><th>Thương hiệu</th><th>Sản phẩm AI sẽ gợi ý (tài trợ)</th></tr>" + rows + "</table>";
+  box.innerHTML = h;
+})();
+</script>
+</body>
+</html>
